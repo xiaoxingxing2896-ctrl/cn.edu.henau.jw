@@ -1,0 +1,142 @@
+{
+  "id": "cn.edu.henau.jw",
+  "name": "河南农业大学教务适配",
+  "version": "1.0.5",
+  "apiVersion": 3,
+  "kind": "extension",
+  "extends": "builtin.kingo",
+  "entry": "index.js",
+  "minAppVersionCode": 124,
+  "category": "school",
+  "license": "GPL-3.0-or-later",
+  "description": "适配河南农业大学青果教务系统（jw.henau.edu.cn）与统一授权系统（oauth.henau.edu.cn），支持带盐 DES 登录、验证码与直开 /caslogin 统一认证网页兜底、冷会话自动补拉学生身份，完整适配选课流程（多课程范围 kcfw 拆分、DataTable 去 fre=1 兼容宿主同源 Referer、多时段/多教师同班号合并、xsbjdm 透传、完整 ActionForm 序列化、频控识别 NETWORK_RETRYABLE、DataTable 6142 容量字段 xkrssx/xkrs/kxrs、已选表内部课程码 showCourseInfo 解析、isSelectableSkbjdm 预检、过期凭证精准识别 SESSION_EXPIRED）与有效成绩查询（绩点、学分绩点、获得学分、学时、考核方式、修读性质、取得方式、备注、汇总均绩与原始成绩兜底），并内置郑州校区 11 节作息时间。",
+  "school": {
+    "id": "henau",
+    "name": "河南农业大学",
+    "domain": "jw.henau.edu.cn",
+    "protocol": "https",
+    "basePath": "",
+    "academicSystem": "kingo",
+    "allowedAcademicHosts": [
+      "jw.henau.edu.cn",
+      "oauth.henau.edu.cn"
+    ]
+  },
+  "builtinConfig": {
+    "protocol": "kingo",
+    "loginUrl": "https://jw.henau.edu.cn/cas/login.action",
+    "periods": [
+      {
+        "number": 1,
+        "start": "08:00",
+        "end": "08:45"
+      },
+      {
+        "number": 2,
+        "start": "08:55",
+        "end": "09:40"
+      },
+      {
+        "number": 3,
+        "start": "10:00",
+        "end": "10:45"
+      },
+      {
+        "number": 4,
+        "start": "10:55",
+        "end": "11:40"
+      },
+      {
+        "number": 5,
+        "start": "14:30",
+        "end": "15:15"
+      },
+      {
+        "number": 6,
+        "start": "15:25",
+        "end": "16:10"
+      },
+      {
+        "number": 7,
+        "start": "16:30",
+        "end": "17:15"
+      },
+      {
+        "number": 8,
+        "start": "17:25",
+        "end": "18:10"
+      },
+      {
+        "number": 9,
+        "start": "19:00",
+        "end": "19:45"
+      },
+      {
+        "number": 10,
+        "start": "19:55",
+        "end": "20:40"
+      },
+      {
+        "number": 11,
+        "start": "20:50",
+        "end": "21:35"
+      }
+    ]
+  },
+  "capabilities": [
+    "auth.start",
+    "auth.resume",
+    "auth.refreshCaptcha",
+    "auth.validate",
+    "study.terms",
+    "study.schedule",
+    "study.calendar",
+    "study.grades",
+    "study.gradeDetails",
+    "study.exams",
+    "selection.catalog",
+    "selection.filters",
+    "selection.courses",
+    "selection.sections",
+    "selection.enrolled",
+    "selection.select",
+    "selection.drop"
+  ],
+  "network": [
+    {
+      "origin": "https://jw.henau.edu.cn",
+      "pathPrefix": "/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "purposes": [
+        "auth",
+        "query",
+        "mutation"
+      ]
+    },
+    {
+      "origin": "https://oauth.henau.edu.cn",
+      "pathPrefix": "/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "purposes": [
+        "auth"
+      ]
+    }
+  ],
+  "files": {
+    "index.js": "7a2cbb665040f2f1c71130c1ac26a23b8f6ed0746279217dd298737e6f46a5a9"
+  },
+  "maintenance": "active",
+  "features": [
+    "带盐 DES 账号密码登录与验证码",
+    "统一认证（oauth.henau.edu.cn）网页登录兜底",
+    "学期、课表、校历、有效成绩与考试查询",
+    "完整选课与退课流程适配（多范围 kcfw 拆分、容量解析与预检）",
+    "内置郑州校区 11 节作息时间"
+  ]
+}
